@@ -15,3 +15,5 @@ node app.js
 ```
 
 Azure Pipelines runs the tests and publishes a `sample-quote` artifact. In Azure Repos, PR validation is configured through a branch policy on `main`; after rewiring to GitHub, the YAML PR trigger runs the same tests.
+
+The generated quote example has a subtotal of 4,900 cents and a shipping charge of 599 cents. Free shipping starts at 5,000 cents.
