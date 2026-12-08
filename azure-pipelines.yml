@@ -1,0 +1,27 @@
+trigger:
+  branches:
+    include:
+      - main
+
+pr:
+  branches:
+    include:
+      - main
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+  - task: UseNode@1
+    inputs:
+      version: '22.x'
+
+  - bash: |
+      set -euo pipefail
+      node --test
+      mkdir -p "$BUILD_ARTIFACTSTAGINGDIRECTORY"
+      node app.js > "$BUILD_ARTIFACTSTAGINGDIRECTORY/sample-quote.json"
+    displayName: Test and generate a sample quote
+
+  - publish: $(Build.ArtifactStagingDirectory)/sample-quote.json
+    artifact: sample-quote
